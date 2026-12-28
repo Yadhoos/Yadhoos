@@ -1,4 +1,4 @@
-"""First Wheel outros. python3 outros.py foam|headlights|lights [K]   (lights = headlights without the car)   K=2 -> 4K master + 1080 copy, K=.5 -> quick preview
+"""First Wheel outros. python3 outros.py foam|headlights|lights|logo [K]   (lights = no car, logo = glow behind the logo only)   K=2 -> 4K master + 1080 copy, K=.5 -> quick preview
    python3 outros.py foam .5 --stills 0.2,0.5 out.png"""
 import sys, subprocess, numpy as np, cv2
 from multiprocessing import Pool
@@ -174,7 +174,8 @@ if MODE=='foam':
 
 # =============================== B: HEADLIGHTS ===============================
 else:
-    TW=1.62; SH=2.75
+    TW=1.62; SH=2.75; LOGO=MODE=='logo'
+    if LOGO: TW=.80; SH=1.95; END=4.0
     def curve(p,n=240):
         p=np.array(p,float); k0,k1=p[0,0]==0,p[-1,0]==0; mi=lambda q:q[::-1]*[-1,1]; N=len(p)
         f=np.r_[mi(p)[:-1],p] if k0 else p; f=np.r_[f,mi(p)[1:]] if k1 else f; tck,u=splprep(f.T,s=0,k=min(3,len(f)-1)); a=N-1 if k0 else 0
@@ -190,7 +191,7 @@ else:
         n0=int(line*K)
         if n0>=H-3: return c
         n=min(H-n0,n0); rf=np.zeros_like(c); rf[n0:n0+n]=c[n0-n:n0][::-1]; q=np.roll(N2,int(t*14*K),1)
-        rf=cv2.remap(rf,((xx+q*3.2*np.clip((yy-line)/160,.15,1.6))*K).astype(f32),((yy+N1*3)*K).astype(f32),cv2.INTER_LINEAR); rf=G(rf,1.6,7)*.65+G(rf,5,22)*.5
+        rf=cv2.remap(rf,((xx+q*3.2*np.clip((yy-line)/160,.15,1.6))*K).astype(f32),((yy+N1*3)*K).astype(f32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); rf=G(rf,1.6,7)*.65+G(rf,5,22)*.5
         return c+rf*(k*ss(-1,5,yy-line)*np.exp(-np.maximum(yy-line,0)/240)).astype(f32)[...,None]
     def car(t):
         a=max(0,t-.98); z=1.13+.05*t+ (np.exp(3.4*a**1.25)-1)*.62; z=min(z,9); w=float(ss(1,3,z)); cy=905*(1-w)+(CY-26*z)*w
@@ -229,25 +230,27 @@ else:
         return c
     def frame(i):
         t=i/FPS; q=t-TW; c=np.zeros((H,W,3),f32)
-        if t<.12: return finish(c)
-        if t<1.62: c=car(t)*(1-float(ss(1.42,1.60,t)))
-        if t>1.06:
+        if t<.12 and not LOGO: return finish(c)
+        if t<1.62 and not LOGO: c=car(t)*(1-float(ss(1.42,1.60,t)))
+        if t>1.06 or LOGO:
             a=max(0,t-.98); zz=1.18+(np.exp(3.4*a**1.25)-1)*.62; px_=min(272*zz,440)-110*float(ss(1.36,1.6,t)) if q<0 else 330; inn=float(ss(1.06,1.56,t))**1.4; dec=float(np.exp(-max(0,q-.06)*4.6)); sp=1+1.1*max(0,q)
             f=0
             for s in (1,-1):
                 X=hx-CX-s*px_*(1-.75*float(ss(0,.7,q))); R=np.hypot(X,hy-CY); f=f+1.5*np.exp(-(R/((90+160*inn)*sp))**2)+.75*np.exp(-R/((140+200*inn)*sp))
-            hor=np.exp(-np.abs(hy-CY)/14)*np.exp(-np.abs(hx-CX)/(620*(1-.5*float(ss(0,1.5,q)))))
+            if LOGO:   # one soft glow behind the logo, no lamps and no streak
+                inn=float(ss(0,TW,t))**1.6; e_=np.hypot((hx-CX)/1.95,hy-CY); f=1.7*np.exp(-(e_/(235*sp))**2)+.72*np.exp(-e_/(300*sp))
+            hor=(not LOGO)*np.exp(-np.abs(hy-CY)/14)*np.exp(-np.abs(hx-CX)/(620*(1-.5*float(ss(0,1.5,q)))))
             warm=float(ss(.02,.5,q)); cl=COOL*(1-warm)+f32([.30,.62,1])*warm; smoke=np.clip(1+.10*np.roll(N3,int(t*50*K),1)+.03*N1,0,2)
             bg=(up(f)*inn*dec*smoke+up(hor)*inn*.8*np.exp(-max(0,q)*2.6))[...,None]*cl+glow(.13*float(ss(0,.8,q))-.04*float(ss(1.2,2.5,q)))
             lit=ss(-.15,.15,float(eo(q/.75,2))*1.35-.15-np.abs(xx-CX)/620).astype(f32)[...,None] if q>0 else 0.
-            vis=float(ss(1.44,1.60,t)); eg=(np.clip(A[...,0]-G(A[...,0],3.2),0,1)*np.exp(-max(0,q)*3.2)*1.2)[...,None]*vis
+            vis=1. if LOGO else float(ss(1.44,1.60,t)); eg=(np.clip(A[...,0]-G(A[...,0],3.2),0,1)*np.exp(-max(0,q)*3.2)*1.2*(inn if LOGO else 1))[...,None]*vis
             lg=L*lit+bg*.06; c=c*(1-A*vis)+bg*(1-A*vis)+lg*vis*A+eg*cl
             c=gleam(c,t,SH); c=gleam(c,t,SH+1.25,.9,.4)
-            rk=float(ss(0,.5,q))
+            rk=float(ss(0,.5,t if LOGO else q))
             if rk>0:
                 c=c*(1-(.55*rk*ss(0,110,yy-1222)).astype(f32)[...,None]); c=flip(c.astype(f32),1222,t,.62*rk)
             c=star(c,985*1.2-222,648*1.2-98,.9*float(np.exp(-((t-SH-.72)/.13)**2)))
-        e=max(0,t-1.0)*(t<TW)+.6*np.exp(-max(0,q)*9)*(t>=TW); z=1+.04*float(ss(1.7,5.6,t))+.05*np.exp(-max(0,q)*5)*(t>=TW)
+        e=0 if LOGO else max(0,t-1.0)*(t<TW)+.6*np.exp(-max(0,q)*9)*(t>=TW); z=1+.04*float(ss(TW,TW+3.9,t))+(.05*np.exp(-max(0,q)*5)*(t>=TW) if not LOGO else 0)
         return finish(bloom(c,.86,.30),z,e*11*np.sin(t*97),e*9*np.cos(t*83))
 
 # =============================== SOUND ===============================
@@ -270,13 +273,13 @@ def audio(path):
         for k in range(16): q=t-(T1+r_.uniform(0,.75)); f=r_.uniform(900,2100); pn=r_.random(); s=np.sin(2*np.pi*(f*q+f*1.5*q*q))*on(q,38,900)*.05; out[:,0]+=s*pn; out[:,1]+=s*(1-pn)
         out+=boom(SH+.02,.40)[:,None]; chime(SH+.05,.042)
     else:
-        for tc,a in ((.14,.10),(.60,.32),(.73,.18)): s=band(1200,6000)*on(t-tc,70,3000)*a+np.sin(2*np.pi*110*t)*on(t-tc,16,900)*a*.8; out+=s[:,None]
-        hum=(np.sin(2*np.pi*100*t)+.5*np.sin(2*np.pi*200*t))*.018*ss(.6,.7,t)*ss(1.6,1.3,t); out+=hum[:,None]
+        for tc,a in () if LOGO else ((.14,.10),(.60,.32),(.73,.18)): s=band(1200,6000)*on(t-tc,70,3000)*a+np.sin(2*np.pi*110*t)*on(t-tc,16,900)*a*.8; out+=s[:,None]
+        hum=(np.sin(2*np.pi*100*t)+.5*np.sin(2*np.pi*200*t))*.018*ss(.6,.7,t)*ss(1.6,1.3,t)*(not LOGO); out+=hum[:,None]
         f=46+9*np.sin(2*np.pi*.9*t)+150*np.clip((t-.9)/.7,0,1)**1.7; ph=2*np.pi*np.cumsum(f)/SR; e=ss(.62,.9,t)*(.35+.65*np.clip((t-.85)/.7,0,1)**1.4)*ss(TW+.10,TW-.02,t)
         eng=sum(np.sin(k*ph+.7*k)/k**.9 for k in (1,1.5,2,3,4,5,6.5,8)); eng=np.tanh(eng*.8)*(1+.12*band(20,60))
         if MODE=='lights': eng=np.sin(ph)*.5+np.sin(2*ph)*.18      # smooth riser, no engine
 
-        for ch in (0,1): out[:,ch]+=eng*e*.27+band(400,3500)*np.where(t<TW,np.exp((t-TW)*6.5),np.exp(-(t-TW)*9))*.22
+        for ch in (0,1): out[:,ch]+=eng*e*.27*(not LOGO)+band(400,3500)*np.where(t<TW,np.exp((t-TW)*6.5),np.exp(-(t-TW)*9))*.22
         out+=(boom(TW,.95,40)+band(100,900)*on(t-TW,7,900)*.18)[:,None]; chime(SH+.05,.042)
         sw=band(2000,8000)*on(t-TW-.02,2.6,40)*.03; out[:,0]+=sw; out[:,1]+=np.roll(sw,300)
     for dl,k in ((.031,.20),(.053,.16),(.089,.12),(.137,.08)): m=int(dl*SR); out[m:]+=out[:-m][:,::-1]*k   # small room
