@@ -1,4 +1,4 @@
-"""First Wheel outros. python3 outros.py foam|headlights|lights|logo [K]   (lights = no car, logo = glow behind the logo only)   K=2 -> 4K master + 1080 copy, K=.5 -> quick preview
+"""First Wheel outros. python3 outros.py foam|headlights|lights|logo|simple [K]   (lights = no car, logo = glow behind the logo only, simple = shorter, no floor or sparkle)   K=2 -> 4K master + 1080 copy, K=.5 -> quick preview
    python3 outros.py foam .5 --stills 0.2,0.5 out.png"""
 import sys, subprocess, numpy as np, cv2
 from multiprocessing import Pool
@@ -174,8 +174,9 @@ if MODE=='foam':
 
 # =============================== B: HEADLIGHTS ===============================
 else:
-    TW=1.62; SH=2.75; LOGO=MODE=='logo'
+    TW=1.62; SH=2.75; SIMPLE=MODE=='simple'; LOGO=MODE=='logo' or SIMPLE
     if LOGO: TW=.80; SH=1.95; END=4.0
+    if SIMPLE: TW=.42; SH=1.0; END=3.0
     def curve(p,n=240):
         p=np.array(p,float); k0,k1=p[0,0]==0,p[-1,0]==0; mi=lambda q:q[::-1]*[-1,1]; N=len(p)
         f=np.r_[mi(p)[:-1],p] if k0 else p; f=np.r_[f,mi(p)[1:]] if k1 else f; tck,u=splprep(f.T,s=0,k=min(3,len(f)-1)); a=N-1 if k0 else 0
@@ -233,7 +234,7 @@ else:
         if t<.12 and not LOGO: return finish(c)
         if t<1.62 and not LOGO: c=car(t)*(1-float(ss(1.42,1.60,t)))
         if t>1.06 or LOGO:
-            a=max(0,t-.98); zz=1.18+(np.exp(3.4*a**1.25)-1)*.62; px_=min(272*zz,440)-110*float(ss(1.36,1.6,t)) if q<0 else 330; inn=float(ss(1.06,1.56,t))**1.4; dec=float(np.exp(-max(0,q-.06)*4.6)); sp=1+1.1*max(0,q)
+            a=max(0,t-.98); zz=1.18+(np.exp(3.4*a**1.25)-1)*.62; px_=min(272*zz,440)-110*float(ss(1.36,1.6,t)) if q<0 else 330; inn=float(ss(1.06,1.56,t))**1.4; dec=float(np.exp(-max(0,q-(0 if SIMPLE else .06))*(8.5 if SIMPLE else 4.6))); sp=1+1.1*max(0,q)
             f=0
             for s in (1,-1):
                 X=hx-CX-s*px_*(1-.75*float(ss(0,.7,q))); R=np.hypot(X,hy-CY); f=f+1.5*np.exp(-(R/((90+160*inn)*sp))**2)+.75*np.exp(-R/((140+200*inn)*sp))
@@ -242,15 +243,15 @@ else:
             hor=(not LOGO)*np.exp(-np.abs(hy-CY)/14)*np.exp(-np.abs(hx-CX)/(620*(1-.5*float(ss(0,1.5,q)))))
             warm=float(ss(.02,.5,q)); cl=COOL*(1-warm)+f32([.30,.62,1])*warm; smoke=np.clip(1+.10*np.roll(N3,int(t*50*K),1)+.03*N1,0,2)
             bg=(up(f)*inn*dec*smoke+up(hor)*inn*.8*np.exp(-max(0,q)*2.6))[...,None]*cl+glow(.13*float(ss(0,.8,q))-.04*float(ss(1.2,2.5,q)))
-            lit=ss(-.15,.15,float(eo(q/.75,2))*1.35-.15-np.abs(xx-CX)/620).astype(f32)[...,None] if q>0 else 0.
+            lit=ss(-.15,.15,float(eo(q/(.36 if SIMPLE else .75),2))*1.35-.15-np.abs(xx-CX)/620).astype(f32)[...,None] if q>0 else 0.
             vis=1. if LOGO else float(ss(1.44,1.60,t)); eg=(np.clip(A[...,0]-G(A[...,0],3.2),0,1)*np.exp(-max(0,q)*3.2)*1.2*(inn if LOGO else 1))[...,None]*vis
             lg=L*lit+bg*.06; c=c*(1-A*vis)+bg*(1-A*vis)+lg*vis*A+eg*cl
-            c=gleam(c,t,SH); c=gleam(c,t,SH+1.25,.9,.4)
-            rk=float(ss(0,.5,t if LOGO else q))
+            c=gleam(c,t,SH); c=c if SIMPLE else gleam(c,t,SH+1.25,.9,.4)
+            rk=0. if SIMPLE else float(ss(0,.5,t if LOGO else q))
             if rk>0:
                 c=c*(1-(.55*rk*ss(0,110,yy-1222)).astype(f32)[...,None]); c=flip(c.astype(f32),1222,t,.62*rk)
-            c=star(c,985*1.2-222,648*1.2-98,.9*float(np.exp(-((t-SH-.72)/.13)**2)))
-        e=0 if LOGO else max(0,t-1.0)*(t<TW)+.6*np.exp(-max(0,q)*9)*(t>=TW); z=1+.04*float(ss(TW,TW+3.9,t))+(.05*np.exp(-max(0,q)*5)*(t>=TW) if not LOGO else 0)
+            if not SIMPLE: c=star(c,985*1.2-222,648*1.2-98,.9*float(np.exp(-((t-SH-.72)/.13)**2)))
+        e=0 if LOGO else max(0,t-1.0)*(t<TW)+.6*np.exp(-max(0,q)*9)*(t>=TW); z=1 if SIMPLE else 1+.04*float(ss(TW,TW+3.9,t))+(.05*np.exp(-max(0,q)*5)*(t>=TW) if not LOGO else 0)
         return finish(bloom(c,.86,.30),z,e*11*np.sin(t*97),e*9*np.cos(t*83))
 
 # =============================== SOUND ===============================
