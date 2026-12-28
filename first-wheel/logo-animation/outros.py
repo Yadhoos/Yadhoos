@@ -1,4 +1,4 @@
-"""First Wheel outros. python3 outros.py foam|headlights [K]   K=2 -> 4K master + 1080 copy, K=.5 -> quick preview
+"""First Wheel outros. python3 outros.py foam|headlights|lights [K]   (lights = headlights without the car)   K=2 -> 4K master + 1080 copy, K=.5 -> quick preview
    python3 outros.py foam .5 --stills 0.2,0.5 out.png"""
 import sys, subprocess, numpy as np, cv2
 from multiprocessing import Pool
@@ -206,8 +206,9 @@ else:
             if d>0:
                 n=max(2,int(len(drl)*d)); cv2.polylines(dr,[P(drl[:n],s,z,cy)],False,255,max(1,round(7.5*K*z**.7)),cv2.LINE_AA,3)
                 cv2.polylines(dr,[P(drl2,s,z,cy)],False,int(230*d),max(1,round(4.2*K*z**.7)),cv2.LINE_AA,3)
+        if MODE=='lights': b[:]=0; st[:]=0      # same lights, no car body or outline
         b,st,dr=(v.astype(f32)/255 for v in (b,st,dr)); fl=cy+232*z; smoke=1+.16*np.roll(N3,int(t*40*K),1)+.05*N1
-        c=(up(np.exp(-((hy-(cy-60*z))/(240*z))**2-((hx-CX)/(500*z))**2)*.13*rim)*smoke)[...,None]*WARM
+        c=(up(np.exp(-((hy-(cy-60*z))/(240*z))**2-((hx-CX)/(500*z))**2)*(.05 if MODE=='lights' else .13)*rim)*smoke)[...,None]*WARM
         c=c*(1-.95*b[...,None])
         # paint: soft overhead light on hood, glass and shoulders
         sheen=np.exp(-((hy-(cy-44*z-.00055/z*(hx-CX)**2))/(9*z))**2)*np.exp(-((hx-CX)/(150*z))**2)*.10+np.exp(-((hy-(cy-168*z))/(16*z))**2)*np.exp(-((hx-CX)/(110*z))**2)*.05
@@ -272,7 +273,9 @@ def audio(path):
         for tc,a in ((.14,.10),(.60,.32),(.73,.18)): s=band(1200,6000)*on(t-tc,70,3000)*a+np.sin(2*np.pi*110*t)*on(t-tc,16,900)*a*.8; out+=s[:,None]
         hum=(np.sin(2*np.pi*100*t)+.5*np.sin(2*np.pi*200*t))*.018*ss(.6,.7,t)*ss(1.6,1.3,t); out+=hum[:,None]
         f=46+9*np.sin(2*np.pi*.9*t)+150*np.clip((t-.9)/.7,0,1)**1.7; ph=2*np.pi*np.cumsum(f)/SR; e=ss(.62,.9,t)*(.35+.65*np.clip((t-.85)/.7,0,1)**1.4)*ss(TW+.10,TW-.02,t)
-        eng=sum(np.sin(k*ph+.7*k)/k**.9 for k in (1,1.5,2,3,4,5,6.5,8)); eng=np.tanh(eng*.8)*(1+.12*band(20,60)); 
+        eng=sum(np.sin(k*ph+.7*k)/k**.9 for k in (1,1.5,2,3,4,5,6.5,8)); eng=np.tanh(eng*.8)*(1+.12*band(20,60))
+        if MODE=='lights': eng=np.sin(ph)*.5+np.sin(2*ph)*.18      # smooth riser, no engine
+
         for ch in (0,1): out[:,ch]+=eng*e*.27+band(400,3500)*np.where(t<TW,np.exp((t-TW)*6.5),np.exp(-(t-TW)*9))*.22
         out+=(boom(TW,.95,40)+band(100,900)*on(t-TW,7,900)*.18)[:,None]; chime(SH+.05,.042)
         sw=band(2000,8000)*on(t-TW-.02,2.6,40)*.03; out[:,0]+=sw; out[:,1]+=np.roll(sw,300)
