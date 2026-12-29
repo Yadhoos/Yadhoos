@@ -16,14 +16,14 @@ addEventListener('popstate',()=>route());addEventListener('hashchange',()=>route
 menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));
 
 /* car builder: repaints the studio photo. paint.webp stacks three maps: where the paint is, its shading, its reflections */
-const COLORS=[['White, no wrap',null,'#eeeeec'],['Orange','#e2560c'],['Black','#121315','linear-gradient(115deg,#77797d 8%,#2a2b2d 40%,#000)'],['Racing green','#0f3b2e'],['Deep blue','#123a7a'],['Red','#7a1016'],['Cement grey','#85898c'],['Sand','#b9a67d']];
+const COLORS=[['No wrap',null,'linear-gradient(115deg,#fff,#c9c9c6)'],['Orange','#e2560c'],['Black','#121315','linear-gradient(115deg,#77797d 8%,#2a2b2d 40%,#000)'],['Racing green','#0f3b2e'],['Deep blue','#123a7a'],['Red','#7a1016'],['Cement grey','#85898c'],['Sand','#b9a67d']];
 const Z={bonnet:[[385,512],[640,492],[1110,496],[1405,598],[1412,634],[880,642],[640,620],[530,612],[450,560]],bumper:[[560,686],[600,726],[868,735],[905,768],[1310,757],[1440,692],[1480,960],[820,985],[560,985],[545,850],[497,768]],wing:[[378,500],[450,556],[530,612],[562,690],[500,770],[420,770],[378,830]],l1:[[533,612],[690,625],[845,640],[866,690],[850,728],[700,726],[600,712]],l2:[[1312,645],[1405,628],[1430,690],[1370,722],[1320,712]],mir:[[233,440],[246,422],[292,414],[338,418],[355,440],[357,470],[345,479],[290,481],[234,474]]};
 const COV=[null,['bonnet','bumper'],['bonnet','bumper','wing','l1','l2','mir'],'all'];
 const car={c:0,gloss:true,cov:0}, cv=$('car').querySelector('canvas'), cx=cv.getContext('2d'), small=innerWidth<700, W=small?1000:1600, H=W*.8;
 cv.width=W;cv.height=H;
 const mk=(w=W,h=H)=>Object.assign(document.createElement('canvas'),{width:w,height:h}), load=s=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=s});
-let base,maps,shown=mk(),run=0;
-const zone=(keys,blur=1.5)=>{const c=mk(),x=c.getContext('2d',{willReadFrequently:true});x.filter=`blur(${blur}px)`;x.fillStyle='#fff';keys.forEach(k=>{x.beginPath();Z[k].forEach(([a,b])=>x.lineTo(a*W/1600,b*W/1600));x.fill()});return x.getImageData(0,0,W,H).data};
+const CARS=window.CARS,NAMES={rangerover:'Range Rover',lamborghini:'Lamborghini',ferrari:'Ferrari'},ready={};let who='rangerover',base,maps,zones=Z,shown=mk(),run=0;
+const zone=(keys,blur=1.5)=>{const c=mk(),x=c.getContext('2d',{willReadFrequently:true});x.filter=`blur(${blur}px)`;x.fillStyle='#fff';keys.forEach(k=>{x.beginPath();zones[k].forEach(([a,b])=>x.lineTo(a*W/1600,b*W/1600));x.fill()});return x.getImageData(0,0,W,H).data};
 const render=()=>{
  const o=mk(),x=o.getContext('2d'),im=new ImageData(new Uint8ClampedArray(base),W,H),d=im.data,n=W*H,hex=COLORS[car.c][1],g=car.gloss;
  const c=hex&&[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)), k=COV[car.cov], z=k&&(k==='all'?null:zone(k)), li=k&&(k.includes('l1')||k==='all')?zone(['l1','l2','mir']):null;
@@ -45,7 +45,7 @@ $$('#fin button').forEach((b,i)=>b.onclick=()=>{touched=true;car.gloss=!i;press(
 $$('#cov button').forEach((b,i)=>b.onclick=()=>{touched=true;car.cov=i;press($$('#cov button'),b);sync();paint()});
 
 /* what's bothering you */
-const NEED=[['Stone chips','ppf','t-ppf.webp','Paint protection film','Clear film takes the hit instead of the paint. Most people start with the bonnet and bumper.','See PPF options'],['Swirl marks in the sun','coating','t-polish.webp','Polishing, then a coating','Polishing takes the marks out. A coating after it keeps the finish easier to look after.','See polishing and coating'],['Always dusty, hard to wash','coating','t-ceramic.webp','Ceramic or graphene coating','Dust and water let go of the paint more easily, so washing takes less work.','See coatings'],['Too hot inside','tint','t-tint.webp','Window tinting','The right film cuts heat through the glass. It doesn’t have to be the darkest one.','See tinting'],['Tired of the colour','wrap','share.webp','Wrapping','Change the colour and keep the original paint underneath.','See wrapping']];
+const NEED=[['Stone chips','ppf','p-laferrari.webp','Paint protection film','Clear film takes the hit instead of the paint. Most people start with the bonnet and bumper.','See PPF options'],['Swirl marks in the sun','coating','p-lexus.webp','Polishing, then a coating','Polishing takes the marks out. A coating after it keeps the finish easier to look after.','See polishing and coating'],['Always dusty, hard to wash','coating','p-aston.webp','Ceramic or graphene coating','Dust and water let go of the paint more easily, so washing takes less work.','See coatings'],['Too hot inside','tint','t-tint.webp','Window tinting','The right film cuts heat through the glass. It doesn’t have to be the darkest one.','See tinting'],['Tired of the colour','wrap','p-z4.webp','Wrapping','Change the colour and keep the original paint underneath.','See wrapping']];
 const ask=i=>{const [,h,img,t,p,l]=NEED[i];press($$('#need button'),$$('#need button')[i]);$('aimg').src='img/'+img;$('at').textContent=t;$('ap').textContent=p;$('al').textContent=l;$('al').href='#'+h};
 NEED.forEach(([n],i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>ask(i);li.append(b);$('need').append(li)});ask(0);
 
@@ -60,10 +60,17 @@ function draw(){const s=$$('.chips input:checked').map(i=>i.value),m=[$('year').
  $('msg').textContent=t;$('send').href=wa(t.replace('(tell us the make and model)',''))}
 $('f').addEventListener('input',draw);$('f').addEventListener('change',draw);$('f').addEventListener('submit',e=>e.preventDefault());
 
+/* the other cars load only when they are picked */
+const script=id=>CARS[id]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='car-'+id+'.js';s.onload=ok;s.onerror=no;document.body.append(s)});
+const prep=id=>ready[id]||=script(id).then(()=>Promise.all([load(CARS[id].scene),load(CARS[id].paint)])).then(([a,b])=>{
+ const x=mk().getContext('2d');x.drawImage(a,0,0,W,H);const y=mk(W,H*3).getContext('2d');y.drawImage(b,0,0,W,H*3);
+ return{base:x.getImageData(0,0,W,H).data,maps:y.getImageData(0,0,W,H*3).data,zones:CARS[id].zones||Z,img:a}}).catch(e=>{delete ready[id];throw e});
+$$('#which button').forEach(b=>b.onclick=()=>{touched=true;const id=b.dataset.car;who=id;press($$('#which button'),b);$('car').setAttribute('aria-busy',true);
+ prep(id).then(r=>{if(who!==id)return;({base,maps,zones}=r);paint()}).catch(()=>{}).finally(()=>$('car').removeAttribute('aria-busy'))});
+new ResizeObserver(()=>$('top').style.setProperty('--dashh',$$('.dash')[0].offsetHeight+'px')).observe($$('.dash')[0]);
 sync();route(true);
-Promise.all([load(CAR_DATA.scene),load(CAR_DATA.paint)]).then(([a,b])=>{
- const x=mk().getContext('2d');x.drawImage(a,0,0,W,H);base=x.getImageData(0,0,W,H).data;shown.getContext('2d').drawImage(a,0,0,W,H);
- const y=mk(W,H*3).getContext('2d');y.drawImage(b,0,0,W,H*3);maps=y.getImageData(0,0,W,H*3).data;
+prep('rangerover').then(r=>{
+ if(who!=='rangerover')return;({base,maps,zones}=r);shown.getContext('2d').drawImage(r.img,0,0,W,H);
  if(car.c||car.cov||!car.gloss)paint();else setTimeout(()=>{if(!touched)set(1)},calm?0:900);
 }).catch(()=>{$$('.dash>div').forEach(d=>d.hidden=true)});
 }
