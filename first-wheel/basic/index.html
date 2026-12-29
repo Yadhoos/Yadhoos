@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Wheel Car Care</title>
+<meta name="claude:search" content="One-page website for First Wheel Car Care, a car detailing studio on Street 44 in Sharjah. A wide photo of a car in the studio, a plain list of services, close-up photos, and the address, hours and phone numbers.">
+<meta name="description" content="Car detailing studio on Street 44, Sharjah. Paint film, coatings, tinting, wrapping and polishing. Call 058 573 4341.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/mark-black.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171717;--mid:#62625f;--rule:#dcdcd8;--orange:#ff7a1a;--g:max(20px,calc((100vw - 1240px)/2),4vw)}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 "Albert Sans","Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0;font-weight:400}ul{list-style:none}
+img{display:block;width:100%;height:auto}a{color:inherit}
+h1{font-size:clamp(32px,3.6vw,50px);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(26px,2.5vw,34px);line-height:1.15;letter-spacing:-.015em}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+header{display:flex;align-items:center;gap:32px;padding:18px var(--g)}
+header .n{display:flex;align-items:center;gap:14px;margin-right:auto;min-height:44px;text-decoration:none;font-weight:500}
+header .n img{width:62px}
+header a:not(.n){display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+header a:not(.n):hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
+.lead img{height:min(62vh,660px);object-fit:cover;object-position:50% 58%}
+.open{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px;padding:36px var(--g) 0}
+.open h1{grid-column:1/8}.open div{grid-column:8/-1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;margin-top:20px;background:var(--orange);color:var(--ink);font-weight:500;text-decoration:none;border-radius:3px;transition:background .15s}
+.btn:hover{background:#f56600}
+.serv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:clamp(84px,10vw,150px) var(--g) 0;align-items:start}
+.serv>img{grid-column:1/5;aspect-ratio:3/4;object-fit:cover}
+.serv>div{grid-column:6/-1}
+.serv li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 24px;padding:19px 0;border-bottom:1px solid var(--rule)}
+.serv ul{margin-top:20px}.serv h3{font-size:21px;line-height:1.35;font-weight:500}.serv li p{color:var(--mid)}
+.serv .ask{margin-top:24px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:clamp(84px,10vw,150px) 0 0}
+.row img{aspect-ratio:1;object-fit:cover}
+.visit{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:clamp(84px,10vw,150px) var(--g) clamp(72px,8vw,120px)}
+.visit .addr{grid-column:1/-1;font-size:clamp(42px,8.4vw,122px);line-height:1;letter-spacing:-.04em}
+.visit .addr a{text-decoration-thickness:.045em;text-underline-offset:.13em;text-decoration-color:var(--orange)}
+.visit dl{grid-column:1/8;margin-top:32px}.visit dl div{display:grid;grid-template-columns:130px minmax(0,1fr);padding:16px 0;border-top:1px solid var(--rule)}
+dt{color:var(--mid)}dd a{display:flex;width:fit-content;align-items:center;min-height:44px;margin:-9px 0}
+.visit img{grid-column:9/-1;margin-top:32px;aspect-ratio:1;object-fit:cover}
+footer{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;padding:20px var(--g) 28px;color:var(--mid);font-size:15px;border-top:1px solid var(--rule)}
+.bar{display:none}
+@media(max-width:860px){
+ header a:not(.n){display:none}header .n img{width:54px}
+ .lead img{height:46svh}
+ .open{display:block;padding-top:24px}.open div{margin-top:12px}.open .btn{display:none}
+ .serv{display:block}.serv>img{width:100%;aspect-ratio:4/3.6;margin-bottom:36px}.serv li{grid-template-columns:minmax(0,1fr)}
+ .row{grid-template-columns:1fr 1fr}
+ .visit{display:block}.visit dl div{grid-template-columns:96px minmax(0,1fr)}
+ body{padding-bottom:70px}
+ .bar{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--rule)}.bar a{margin:0;padding:10px}.bar a+a{background:var(--ink);color:#fff}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="n" href="#top"><img src="img/mark-black.webp" alt="" width="300" height="128">First Wheel Car Care</a><a href="#services">Services</a><a href="#visit">Visit</a><a href="tel:+971585734341">058 573 4341</a></header>
+<main id="top">
+<div class="lead"><img src="img/huracan-wide.webp" alt="Matte dark blue Lamborghini parked in the First Wheel studio" width="1800" height="1008" fetchpriority="high"></div>
+<section class="open"><h1>Car detailing studio on Street 44, Sharjah</h1><div><p>Paint film, coatings, tinting, wrapping and polishing. Open 9 AM to 2 PM and 4 PM to 10 PM.</p><a class="btn" data-wa="Hi First Wheel, I’d like a price for my car. It’s a ">Ask for a price on WhatsApp</a></div></section>
+<section class="serv" id="services"><img src="img/wheel.webp" alt="Black front wheel with a yellow brake caliper" width="432" height="576" loading="lazy">
+<div><h2>Services</h2><ul>
+<li><h3>Paint protection film</h3><p>Clear film over the paint. Stones hit the film first.</p></li>
+<li><h3>Ceramic coating</h3><p>A hard, glossy layer. The car washes more easily.</p></li>
+<li><h3>Graphene coating</h3><p>A ceramic-type coating with graphene in it.</p></li>
+<li><h3>Window tinting</h3><p>Film on the glass for less heat and glare.</p></li>
+<li><h3>Wrapping</h3><p>A new colour over the original paint.</p></li>
+<li><h3>Polishing</h3><p>Takes out swirl marks and light scratches.</p></li>
+<li><h3>Seat covers, accessories, electrical</h3><p>Fitted at the studio.</p></li>
+</ul><p class="ask">Tell us the car and what you want done. Prices depend on both.</p></div></section>
+<div class="row"><img src="img/headlight.webp" alt="Smoked headlight on a matte blue car" width="522" height="480" loading="lazy"><img src="img/lamp.webp" alt="Studio lights reflected in white paint" width="612" height="480" loading="lazy"><img src="img/mirror.webp" alt="Side mirror and window of a matte car" width="540" height="540" loading="lazy"><img src="img/sign.webp" alt="Lit First Wheel sign on a wood wall" width="720" height="552" loading="lazy"></div>
+<section class="visit" id="visit"><h2 class="addr"><a href="https://maps.app.goo.gl/Ptutc4Br1jrmBTxX6" target="_blank" rel="noopener">Street 44, Sharjah</a></h2>
+<dl><div><dt>Hours</dt><dd>9 AM to 2 PM, then 4 PM to 10 PM</dd></div><div><dt>Phone</dt><dd><a href="tel:+971585734341">058 573 4341</a></dd></div><div><dt>Second line</dt><dd><a href="tel:+971585814434">058 581 4434</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/firstwheelcarcare/" target="_blank" rel="noopener">@firstwheelcarcare</a></dd></div></dl>
+<img src="img/wall.webp" alt="First Wheel car care painted on the studio wall" width="882" height="720" loading="lazy"></section>
+</main>
+<footer><span>First Wheel Car Care</span><span>Demo website</span></footer>
+<div class="bar"><a class="btn" data-wa="Hi First Wheel, I’d like a price for my car. It’s a ">WhatsApp</a><a class="btn" href="tel:+971585734341">Call</a></div>
+<script>
+{const WHATSAPP='971585734341';document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'})}
+</script>
+</body>
+</html>
