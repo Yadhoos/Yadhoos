@@ -1,0 +1,24 @@
+const {chromium}=require('playwright');const fs=require('fs');const U='file://'+__dirname+'/v7-phone.html';
+const esc=s=>s.replace(/&/g,'&amp;');const img=(b,x,y,w,h,id)=>`<g id="${esc(id)}"><image x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" href="data:image/jpeg;base64,${b.toString('base64')}" xlink:href="data:image/jpeg;base64,${b.toString('base64')}"/></g>`;
+const hot=(r,id)=>`<rect id="${esc(id)}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#ffffff" fill-opacity="0.01"/>`;
+const svg=(n,w,h,b)=>fs.writeFileSync('kit/'+n+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${b}</svg>`);
+(async()=>{const b=await chromium.launch();const mk=async()=>{const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});await p.goto(U);await p.waitForTimeout(600);return p};
+const rect=(p,q,i=0)=>p.evaluate(([q,i])=>{const r=document.querySelectorAll(q)[i].getBoundingClientRect();return{x:Math.round(r.x),y:Math.round(r.y+scrollY),w:Math.round(r.width),h:Math.round(r.height)}},[q,i]);
+await Promise.all([
+(async()=>{const p=await mk();await p.addStyleTag({content:'.bar{display:none!important}body{padding-bottom:0!important}header{position:relative!important}'});await p.waitForTimeout(200);
+ const names=[['.hero','Hero'],['#services','SERVICES'],['.st','Check it twice'],['.hw','Steps'],['#studio','STUDIO'],['.ct','Not sure'],['#reviews','REVIEWS'],['#contact','CONTACT'],['footer','Footer']];let o='';const H=await p.evaluate(()=>document.body.scrollHeight);
+ const full=async r=>p.screenshot({fullPage:true,type:'jpeg',quality:88,clip:{x:r.x,y:r.y,width:r.w,height:r.h}});
+ const t=await rect(p,'.tb');o+=img(await full(t),0,t.y,390,t.h,'Top strip');for(const[q,n]of names){const r=await rect(p,q);console.log(n,r.y,r.h);o+=img(await full(r),0,r.y,390,r.h,n)}
+ const h=await rect(p,'header');o+=img(await full(h),0,h.y,390,h.h,'HEADER - set to Sticky');
+ const T=[['.bs a',0,'TAP Get a price'],['.bs a',1,'TAP See what we do'],['.top .lk',0,'TAP PPF price'],['.top .lk',1,'TAP Wrapping price'],['.rest .lk',0,'TAP Ceramic price'],['.ct .b',0,'TAP Send a photo'],['.mn',0,'TAP Menu']];for(const[q,i,n]of T)o+=hot(await rect(p,q,i),n);svg('1-Home',390,H,o)})(),
+(async()=>{const p=await mk();await p.click('.mn');await p.waitForTimeout(500);let o=img(await p.screenshot({type:'jpeg',quality:90}),0,0,390,844,'Menu open');o+=hot(await rect(p,'.mn'),'TAP Close');for(const[i,n]of['Services','Our Studio','Reviews','Contact'].entries())o+=hot(await rect(p,'.nv a',i),'TAP '+n);svg('2-Menu',390,844,o)})(),
+(async()=>{const p=await mk();await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,document.querySelector('.fm').getBoundingClientRect().top+scrollY-110)});await p.waitForTimeout(500);
+ const y=await p.evaluate(()=>scrollY);const vr=async(q,i=0)=>{const r=await rect(p,q,i);r.y-=await p.evaluate(()=>scrollY);return r};const shot=()=>p.screenshot({type:'jpeg',quality:90});const pin=()=>p.evaluate(y=>scrollTo(0,y),y);
+ const home=async()=>hot(await vr('header .lg'),'TAP Logo');
+ let o=img(await shot(),0,0,390,844,'Form')+await home()+hot(await vr('.fm label'),'TAP Car model')+hot(await vr('.fm button'),'TAP Send');svg('3-Form',390,844,o);
+ await p.click('.fm button');await pin();await p.waitForTimeout(300);o=img(await shot(),0,0,390,844,'Form asks for car')+await home()+hot(await vr('.fm label'),'TAP Car model');svg('4-Form-missing-car',390,844,o);
+ await p.fill('[name=car]','Nissan Patrol');await p.click('[value="PPF"]');await p.evaluate(()=>document.activeElement.blur());await pin();await p.waitForTimeout(400);o=img(await shot(),0,0,390,844,'Form filled')+await home()+hot(await vr('.fm button'),'TAP Send');svg('5-Form-filled',390,844,o);
+ await p.click('.fm button');await p.evaluate(()=>document.activeElement.blur());await pin();await p.waitForTimeout(400);o=img(await shot(),0,0,390,844,'Message ready')+await home();svg('6-Message-ready',390,844,o)})(),
+(async()=>{const p=await mk();await p.evaluate(()=>scrollTo(0,1500));await p.waitForTimeout(700);const r=await p.evaluate(()=>{const q=document.querySelector('.bar').getBoundingClientRect();return{x:0,y:q.y,width:390,height:q.height}});let o=img(await p.screenshot({type:'jpeg',quality:92,clip:r}),0,0,390,r.height,'Bar')+hot({x:0,y:0,w:195,h:r.height},'TAP WhatsApp');svg('7-Bottom-bar',390,r.height,o)})()]);
+// proof: render each svg
+const P=await b.newPage({viewport:{width:1500,height:900}});const f=fs.readdirSync('kit').filter(x=>x.endsWith('.svg')).sort();fs.writeFileSync('kit.html','<body style="margin:8px;background:#888;display:flex;gap:10px;align-items:flex-start">'+f.map(x=>`<img src="kit/${x}" width="200">`).join(''));await P.goto('file://'+__dirname+'/kit.html');await P.waitForTimeout(800);await P.screenshot({path:'kit.png'});await b.close()})()
