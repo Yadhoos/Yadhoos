@@ -1,196 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>First Wheel Car Care</title>
-<meta name="claude:search" content="Demo website for First Wheel Car Care, a car detailing studio on Street 44 in Sharjah. It covers paint protection film, ceramic and graphene coating, window tinting, wrapping and polishing, with photos from the studio, and links to WhatsApp, phone and directions.">
-<meta name="description" content="Paint protection film, ceramic coating, window tinting and wrapping on Street 44, Sharjah. WhatsApp or call 058 573 4341.">
-<meta name="theme-color" content="#070707">
-<link rel="icon" href="img/mark.webp">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
- --black:#070707;--line:#33322f;--silver:#dededb;--white:#f6f5f2;--dim:#b4b2ac;--ink:#121211;--orange:#ff6a13;
- /* type scale: 17px, ratio 1.333 */
- --t0:17px;--t1:22px;--t2:30px;--t3:clamp(38px,4.4vw,54px);--t4:clamp(48px,6.5vw,92px);
- --edge:max(20px,5vw,calc((100vw - 1320px)/2));--gap:24px;--bar:68px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:var(--bar);color-scheme:dark}
-body{margin:0;background:var(--black);color:var(--white);font:400 var(--t0)/1.55 "Sofia Sans","Helvetica Neue",Arial,sans-serif}
-h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;text-wrap:balance}
-h1{font-size:var(--t4);line-height:.94;letter-spacing:-.012em}
-h2{font-size:var(--t3);line-height:1;letter-spacing:-.008em}
-h3{font-size:var(--t2);line-height:1.1}
-:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-inline:var(--edge)}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;font-weight:700;line-height:1.2;text-decoration:none;background:var(--orange);color:var(--ink);transition:background .16s,transform .16s,border-color .16s}
-.btn:hover{background:#ff8640}.btn:active{transform:translateY(2px)}
-.btn.line{background:none;color:var(--white);box-shadow:inset 0 0 0 2px #77756f}.btn.line:hover{box-shadow:inset 0 0 0 2px var(--white)}
-.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;background:linear-gradient(var(--orange),var(--orange)) 0 calc(50% + 14px)/100% 2px no-repeat;transition:background-size .25s}
-.go:hover{background-size:38% 2px}
-
-header{position:sticky;top:0;z-index:30;height:var(--bar);display:flex;align-items:center;gap:30px;padding-inline:var(--edge);background:var(--black)}
-.brand{margin-right:auto;display:flex;align-items:center;min-height:44px}.brand img{width:92px;height:auto}
-header nav{display:flex;gap:28px}header nav a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
-header nav a:hover{color:var(--orange)}
-header .btn{min-height:44px;padding:8px 18px}
-
-.hero{position:relative;height:calc(100svh - var(--bar));min-height:600px;max-height:940px;overflow:hidden;align-items:center}
-.hero .say{grid-column:1/span 6;position:relative;z-index:2}
-.hero .say p{margin-top:24px;max-width:36ch;font-size:var(--t1);line-height:1.4;color:#d9d7d1}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-/* the cut follows the slant of the logo */
-.hero .shot{position:absolute;inset:0 0 0 auto;width:57%;clip-path:polygon(21% 0,100% 0,100% 100%,0 100%)}
-.hero .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-@media(prefers-reduced-motion:no-preference){
- .hero .shot{animation:cut .9s cubic-bezier(.2,.7,.1,1) both}
- .hero .say>*{animation:up .6s cubic-bezier(.2,.7,.1,1) both}
- .hero .say>:nth-child(1){animation-delay:.12s}.hero .say>:nth-child(2){animation-delay:.22s}.hero .say>:nth-child(3){animation-delay:.32s}
-}
-@keyframes cut{from{clip-path:polygon(121% 0,121% 0,100% 100%,100% 100%)}}
-@keyframes up{from{opacity:0;transform:translateY(18px)}}
-
-.svc{padding-top:clamp(72px,9vw,128px)}
-.svc>.top{grid-column:1/-1}.svc .top p{margin-top:16px;max-width:54ch;color:var(--dim)}
-.pin{grid-column:1/span 7;margin-top:40px}
-.view{position:sticky;top:calc(var(--bar) + 16px);height:calc(100svh - var(--bar) - 32px);max-height:820px;overflow:hidden;background:#111}
-.view img{position:absolute;top:0;left:0;max-width:none;transform-origin:0 0;transition:transform 1s cubic-bezier(.3,.7,.1,1),opacity .45s;will-change:transform}
-.view img.off{opacity:0}
-.steps{grid-column:9/-1;margin-top:40px}
-.steps li{min-height:62svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;transition:opacity .3s}
-.steps li p{margin-top:12px}.steps li p+p{color:var(--dim)}.steps .go{margin-top:12px}
-.steps h3{font-size:clamp(34px,3.4vw,44px);line-height:1}
-.js .steps li:not(.on){opacity:.5}.js .steps li:focus-within{opacity:1}
-.also{grid-column:1/-1;margin-top:40px;padding:26px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 40px}
-
-.pick{background:var(--silver);color:var(--ink);padding-block:clamp(72px,9vw,128px)}
-.pick .top{grid-column:1/span 4}.pick .top p{margin-top:16px;max-width:34ch}
-.pick ul{grid-column:6/-1}
-.pick li{border-top:2px solid var(--ink)}.pick li:last-child{border-bottom:2px solid var(--ink)}
-.pick a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;align-items:center;padding:17px 0;text-decoration:none;transition:padding .2s,background .2s}
-.pick a b{font:800 25px/1.15 "Sofia Sans Condensed","Arial Narrow",sans-serif}
-.pick a:hover{padding-inline:14px;background:var(--orange)}
-.pick :focus-visible{outline-color:var(--ink)}
-
-.visit{padding-block:clamp(72px,9vw,128px);align-items:center;row-gap:40px}
-.visit .pic{grid-column:1/span 6}.visit .pic img{width:100%;aspect-ratio:4/3.3;object-fit:cover}
-.visit .info{grid-column:8/-1}
-dl{margin-top:28px}dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-dt{color:var(--dim)}dd{font-weight:600}dd a{display:inline-flex;align-items:center;min-height:44px;margin-block:-9px;text-underline-offset:5px;text-decoration-color:#77756f}dd a:hover{text-decoration-color:var(--orange)}
-dd a+a{margin-top:2px}dd .col{display:flex;flex-direction:column;align-items:flex-start}
-footer{border-top:1px solid var(--line);padding:24px var(--edge) 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;color:var(--dim);font-size:15px}
-.dock{display:none}
-
-@media(max-width:900px){
- :root{--bar:60px;--gap:16px}
- header nav,header .btn{display:none}
- body{padding-bottom:72px}
- .hero{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column;padding-inline:0}
- .hero .shot{position:static;width:100%;height:min(47svh,96vw);clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}
- .hero .shot img{object-position:50% 68%}
- .hero .say{width:100%;padding:18px var(--edge) 44px}.hero .say p{margin-top:14px;font-size:19px}.hero .acts{display:none}
- .hero .shot{animation-name:fade}@keyframes fade{from{opacity:0}}
- .pin{display:contents}.view{grid-column:1/-1;align-self:start;margin-inline:calc(var(--edge)*-1);top:var(--bar);height:42svh;z-index:2;margin-top:28px}
- .steps{grid-column:1/-1;margin-top:0}
- .steps li{min-height:44svh;justify-content:flex-start;padding:28px 0 34px}
- .also{margin-top:0}
- .pick .top,.pick ul,.visit .pic,.visit .info{grid-column:1/-1}.pick ul{margin-top:32px}
- .dock{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1.6fr 1fr;gap:8px;padding:8px 12px;background:var(--black)}
-}
-@media(max-width:560px){.pick a{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<header>
- <a class="brand" href="#top" aria-label="First Wheel Car Care, top of page"><img src="img/mark.webp" width="300" height="130" alt=""></a>
- <nav aria-label="Main"><a href="#services">Services</a><a href="#which">Which one?</a><a href="#visit">Visit</a></nav>
- <a class="btn" data-wa="Hi First Wheel, I have a question about my car.">WhatsApp us</a>
-</header>
-
-<main id="top">
-<section class="hero grid">
- <div class="shot"><img src="img/lamborghini.webp" srcset="img/lamborghini-s.webp 900w, img/lamborghini.webp 1800w" sizes="(max-width:900px) 100vw, 57vw" width="1800" height="2400" alt="Matte dark Lamborghini parked in the First Wheel Car Care studio, in front of the studio’s painted name" fetchpriority="high"></div>
- <div class="say">
-  <h1>PPF, ceramic coating and tinting in Sharjah</h1>
-  <p>First Wheel Car Care, Street 44. Send us your car on WhatsApp and we’ll tell you what it needs.</p>
-  <div class="acts"><a class="btn" data-wa="Hi First Wheel, I’d like a price for my car. It’s a ">WhatsApp us</a><a class="btn line" href="tel:+971585734341">Call 058 573 4341</a></div>
- </div>
-</section>
-
-<section class="svc grid" id="services">
- <div class="top"><h2>What we do, and where it goes on the car</h2></div>
- <div class="pin"><div class="view" id="view" role="img" aria-label="Cars in the First Wheel studio, showing the part each service covers"><img src="img/range-rover.webp" alt="" width="1800" height="2400" data-i="r"><img src="img/lamborghini.webp" alt="" width="1800" height="2400" class="off" data-i="l"></div></div>
- <ul class="steps" id="steps">
-  <li id="ppf" data-v="r,64,63,1.7"><h3>Paint protection film (PPF)</h3><p>A clear film over the paint. Stones and light scratches hit the film, not the car.</p><p>Cover only the front, where most chips happen, or the whole car.</p><a class="go" data-wa="Hi First Wheel, I’d like a price for PPF. My car is a ">Ask about PPF</a></li>
-  <li id="ceramic" data-v="r,57,53,2.3"><h3>Ceramic coating</h3><p>A thin, hard layer that bonds to the paint. It adds gloss, and water and dust wash off more easily.</p><p>It won’t stop stone chips. That’s what film is for.</p><a class="go" data-wa="Hi First Wheel, I’d like a price for ceramic coating. My car is a ">Ask about ceramic</a></li>
-  <li id="graphene" data-v="r,24,56,2"><h3>Graphene coating</h3><p>Works like ceramic coating, with graphene added to the mix.</p><p>Not sure which of the two to choose? Tell us how you use the car and where you park it.</p><a class="go" data-wa="Hi First Wheel, should I get graphene or ceramic coating? My car is a ">Ask about graphene</a></li>
-  <li id="tint" data-v="r,37,45,1.9"><h3>Window tinting</h3><p>Film on the glass to cut heat and glare, and give you some privacy.</p><p>The UAE limits how dark tint can be. Ask us which shades are allowed before you choose.</p><a class="go" data-wa="Hi First Wheel, I’d like a price for window tinting. My car is a ">Ask about tinting</a></li>
-  <li id="wrap" data-v="l,58,63,1.35"><h3>Wrapping</h3><p>Change the colour or finish, gloss to matte for example, without repainting.</p><p>The original paint stays underneath.</p><a class="go" data-wa="Hi First Wheel, I’d like a price for a wrap. My car is a ">Ask about wrapping</a></li>
-  <li id="polish" data-v="r,42,58,2.8"><h3>Polishing</h3><p>Takes out swirl marks and light scratches, so the paint reflects cleanly again.</p><p>Best done before a coating or film, which would seal the marks in.</p><a class="go" data-wa="Hi First Wheel, I’d like a price for polishing. My car is a ">Ask about polishing</a></li>
- </ul>
- <p class="also"><span>We also fit seat covers and accessories, and do electrical work.</span><a class="go" data-wa="Hi First Wheel, I’m asking about seat covers, accessories or electrical work. My car is a ">Ask about these</a></p>
-</section>
-
-<section class="pick grid" id="which">
- <div class="top"><h2>Which one does your car need?</h2><p>Start with what’s bothering you.</p></div>
- <ul>
-  <li><a href="#ppf"><b>Stone chips on the bonnet</b><span>Paint protection film</span></a></li>
-  <li><a href="#polish"><b>Swirl marks in the sun</b><span>Polishing, then a coating</span></a></li>
-  <li><a href="#ceramic"><b>Always dusty, hard to wash</b><span>Ceramic or graphene coating</span></a></li>
-  <li><a href="#tint"><b>Too hot inside</b><span>Window tinting</span></a></li>
-  <li><a href="#wrap"><b>Tired of the colour</b><span>Wrapping</span></a></li>
- </ul>
-</section>
-
-<section class="visit grid" id="visit">
- <div class="pic"><img src="img/studio-wall.webp" width="1500" height="833" alt="Inside the studio: the First Wheel car care name painted on the wall under spotlights" loading="lazy"></div>
- <div class="info"><h2>Come and see us</h2>
-  <dl>
-   <div><dt>Address</dt><dd>Street 44, Sharjah</dd></div>
-   <div><dt>Open</dt><dd>9 AM to 2 PM<br>4 PM to 10 PM</dd></div>
-   <div><dt>Phone</dt><dd><span class="col"><a href="tel:+971585734341">058 573 4341</a><a href="tel:+971585814434">058 581 4434</a></span></dd></div>
-   <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/firstwheelcarcare/" target="_blank" rel="noopener">@firstwheelcarcare</a></dd></div>
-  </dl>
-  <div class="acts"><a class="btn" href="https://maps.app.goo.gl/Ptutc4Br1jrmBTxX6" target="_blank" rel="noopener">Get directions</a></div>
- </div>
-</section>
-</main>
-<footer><span>First Wheel Car Care, Sharjah</span><span>Demo website. Details to be confirmed by the studio.</span></footer>
-<div class="dock"><a class="btn" data-wa="Hi First Wheel, I’d like a price for my car. It’s a ">WhatsApp us</a><a class="btn line" href="tel:+971585734341">Call</a></div>
-
-<script>
-{
- const WHATSAPP='971585734341'; // country code, digits only
- document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
- // The studio photo moves to the part of the car each service covers
- const view=document.getElementById('view'), steps=[...document.querySelectorAll('#steps li')], pics=[...view.querySelectorAll('img')];
- document.documentElement.classList.add('js');
- let now=null;
- const aim=li=>{
-  const [id,x,y,z]=li.dataset.v.split(','), W=view.clientWidth, H=view.clientHeight, base=Math.max(W/1800,H/2400);
-  pics.forEach(p=>{const on=p.dataset.i===id;p.classList.toggle('off',!on);if(!on)return;
-   const s=base*(W<H*1.1?1+(z-1)*.7:z), w=1800*s, h=2400*s, c=(v,min)=>Math.min(0,Math.max(min,v));
-   p.style.width='1800px';p.style.height='2400px';
-   p.style.transform=`translate(${c(W/2-w*x/100,W-w)}px,${c(H/2-h*y/100,H-h)}px) scale(${s})`});
- };
- const pick=()=>{
-  const small=innerWidth<=900, line=small?view.getBoundingClientRect().bottom+innerHeight*.16:innerHeight*.52;
-  let best=steps[0];for(const s of steps)if(s.getBoundingClientRect().top<=line)best=s;
-  if(best!==now){now=best;steps.forEach(s=>s.classList.toggle('on',s===best));aim(best)}
- };
- let q=0;addEventListener('scroll',()=>{q||=requestAnimationFrame(()=>{q=0;pick()})},{passive:true});
- new ResizeObserver(()=>now?aim(now):pick()).observe(view); pick();
- // On phones, service links must land below the pinned photo
- const pad=()=>steps.forEach(s=>s.style.scrollMarginTop=innerWidth<=900?view.clientHeight+'px':'12svh');
- pad();addEventListener('resize',pad);
-}
-</script>
-</body>
-</html>
+<meta name="claude:search" content="Demo website for First Wheel Car Care, a car studio on Street 44 in Sharjah. Visitors can change the wrap colour and paint film coverage on a real Range Rover photographed in the studio, read about PPF, coatings, tinting and wrapping, and send a quote request on WhatsApp.">
+<meta name="description" content="Car wrapping, PPF, ceramic coating and window tinting on Street 44, Sharjah. Try a colour on our Range Rover and get a price on WhatsApp.">
+<meta name="theme-color" content="#070707"><link rel="icon" href="img/mark.webp"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css"></head><body>
+<header><a class="brand" href="#top" aria-label="First Wheel Car Care, home"><img src="img/mark.webp" alt="" width="300" height="128"></a><nav id="nav" aria-label="Main"><a href="#ppf">PPF</a><a href="#coating">Coating</a><a href="#tint">Tinting</a><a href="#wrap">Wrapping</a><a href="#visit">Visit</a></nav><a class="btn" href="#quote">Get a quote</a><button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></header>
+<main><article data-page="home">
+<section class="stage" id="top"><div class="say"><h1>Car wrapping, PPF and tinting in Sharjah</h1><p>Try a colour on this Range Rover from our studio.</p></div>
+<div class="car" id="car" role="img" aria-label="Range Rover in the First Wheel studio, shown in the colour you choose"><img src="img/scene.webp" alt="" width="1600" height="1280" fetchpriority="high"><canvas width="1600" height="1280"></canvas></div>
+<div class="dash"><p class="note">Colour preview. Real film shades vary.</p>
+<div><span class="lab">Colour<output id="cname">White, no wrap</output></span><ul class="sw" id="sw"></ul></div>
+<div><span class="lab">Finish</span><div class="seg" id="fin"><button type="button" aria-pressed="true">Gloss</button><button type="button" aria-pressed="false">Satin</button></div></div>
+<div><span class="lab">Protection film</span><div class="seg" id="cov"><button type="button" aria-pressed="true">None</button><button type="button" aria-pressed="false">Front</button><button type="button" aria-pressed="false">Full front</button><button type="button" aria-pressed="false">Whole car</button></div></div>
+<a class="btn" id="sendcar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300v-.500l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300c-.900.900-1.100 2.100-.400 3.500a11 11 0 0 0 5.200 4.700c1.900.800 2.700.700 3.300.600.700-.100 1.500-.600 1.700-1.200.2-.6.2-1.100.1-1.200l-.6-.3z"/></svg>Ask for a price</a></div></section>
+<section class="band" id="services"><h2>What we do</h2><div class="tiles">
+<a class="tile w7" href="#ppf"><img src="img/t-ppf.webp" alt="Front of a white Range Rover with film-covered panels lit" loading="lazy"><span><h3>Paint protection film</h3><p>Clear film that takes the stone chips for your paint.</p></span></a>
+<a class="tile w5" href="#wrap"><img src="img/lamborghini-s.webp" alt="Matte dark Lamborghini in the studio" loading="lazy"><span><h3>Wrapping</h3><p>A new colour or finish, without repainting.</p></span></a>
+<a class="tile w4" href="#tint"><img src="img/t-tint.webp" alt="Range Rover windows, close up" loading="lazy"><span><h3>Window tinting</h3><p>Less heat, less glare, more privacy.</p></span></a>
+<a class="tile w4" href="#coating"><img src="img/t-ceramic.webp" alt="Glossy green bonnet reflecting studio lights" loading="lazy"><span><h3>Ceramic and graphene</h3><p>Gloss that’s easier to keep clean.</p></span></a>
+<a class="tile w4" href="#coating"><img src="img/t-polish.webp" alt="Red Range Rover wing and headlight, close up" loading="lazy"><span><h3>Polishing</h3><p>Swirl marks and light scratches out.</p></span></a>
+</div><p class="more"><span>We also fit seat covers and accessories, and do electrical work.</span><a class="go" data-wa="Hi First Wheel, I’m asking about seat covers, accessories or electrical work. My car is a ">Ask about these</a></p></section>
+<section class="band light"><div class="need"><div><h2>What’s bothering you about your car?</h2><ul id="need"></ul></div><div class="ans" aria-live="polite"><img id="aimg" alt=""><div><h3 id="at"></h3><p id="ap"></p><a class="btn" id="al"></a></div></div></div></section>
+<section class="studio" id="visit"><div class="pic"><img src="img/lamborghini.webp" alt="Matte dark Lamborghini in front of the studio’s painted First Wheel wall" width="1800" height="2400" loading="lazy"></div><div class="inf"><h2>Visit the studio</h2>
+<dl><div><dt>Address</dt><dd>Street 44, Sharjah</dd></div><div><dt>Open</dt><dd>9 AM to 2 PM<br>4 PM to 10 PM</dd></div><div><dt>Phone</dt><dd><a href="tel:+971585734341">058 573 4341</a><a href="tel:+971585814434">058 581 4434</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/firstwheelcarcare/" target="_blank" rel="noopener">@firstwheelcarcare</a></dd></div></dl>
+<p class="acts"><a class="btn" href="https://maps.app.goo.gl/Ptutc4Br1jrmBTxX6" target="_blank" rel="noopener">Get directions</a><a class="btn line" href="tel:+971585734341">Call us</a></p></div></section>
+<section class="band light" id="quote"><div class="quote"><div><h2>Get a quote</h2><p class="lead">Fill in what you know. We’ll reply on WhatsApp.</p><form id="f"><div><label for="car-model">Car make and model</label><input type="text" id="car-model" placeholder="For example, Nissan Patrol" autocomplete="off"></div><div><label for="year">Year</label><input type="text" id="year" inputmode="numeric" maxlength="4" autocomplete="off"></div><fieldset><legend>What do you need?</legend><div class="chips"><label><input type="checkbox" id="s0" value="PPF">PPF</label><label><input type="checkbox" id="s1" value="Ceramic coating">Ceramic coating</label><label><input type="checkbox" id="s2" value="Graphene coating">Graphene coating</label><label><input type="checkbox" id="s3" value="Window tinting">Window tinting</label><label><input type="checkbox" id="s4" value="Wrapping">Wrapping</label><label><input type="checkbox" id="s5" value="Polishing">Polishing</label><label><input type="checkbox" id="s6" value="Seat covers">Seat covers</label><label><input type="checkbox" id="s7" value="Accessories">Accessories</label><label><input type="checkbox" id="s8" value="Electrical work">Electrical work</label></div></fieldset></form></div>
+<div class="slip"><h3>Your message</h3><pre id="msg" aria-live="polite"></pre><a class="btn" id="send" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300v-.500l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300c-.900.900-1.100 2.100-.400 3.500a11 11 0 0 0 5.200 4.700c1.900.800 2.700.700 3.300.600.700-.100 1.500-.600 1.700-1.200.2-.6.2-1.100.1-1.200l-.6-.3z"/></svg>Send on WhatsApp</a></div></div></section></article><article data-page="ppf" data-title="PPF" hidden>
+<section class="top"><img src="img/t-ppf.webp" alt="White Range Rover front with the film-covered panels lit"><div><h1>Paint protection film (PPF)</h1><p class="lead">A clear film over the paint. Stones, sand and light scratches hit the film, not your car.</p><p class="acts"><a class="btn" data-wa="Hi First Wheel, I’d like a price for PPF. My car is a "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300v-.500l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300c-.900.900-1.100 2.100-.400 3.500a11 11 0 0 0 5.200 4.700c1.900.800 2.700.700 3.300.600.700-.100 1.500-.600 1.700-1.200.2-.6.2-1.100.1-1.200l-.6-.3z"/></svg>Ask for a price</a></p></div></section>
+<section class="band"><h2>Choose how much to cover</h2><p class="lead">The lit panels are the ones under film.</p><div class="cov">
+<div><img src="img/ppf-front.webp" alt="Bonnet and bumper lit" width="1000" height="651"><h3>Front</h3><p>Bonnet and bumper, where most stone chips land.</p></div>
+<div><img src="img/ppf-fullfront.webp" alt="Bonnet, bumper, wings, headlights and mirrors lit" width="1000" height="651"><h3>Full front</h3><p>Adds the front wings, headlights and mirrors. Good for daily highway driving.</p></div>
+<div><img src="img/ppf-whole.webp" alt="Every painted panel lit" width="1000" height="651"><h3>Whole car</h3><p>Every painted panel, including doors, roof and rear.</p></div></div></section><section class="band light"><div class="yn"><div><h2>What it helps with</h2><ul><li>Stone chips and sand</li><li>Light scratches and car park rubs</li><li>Bug marks and bird droppings, if you wash them off soon</li></ul></div><div><h2>What it won’t do</h2><ul><li>Stop dents or hard knocks</li><li>Hide damage that’s already there</li><li>Last forever. It’s made to be replaced</li></ul></div></div></section>
+<section class="band faq"><h2>Common questions</h2><div><details><summary>Can you see the film?</summary><p>Clear film is hard to spot once it’s on. Up close you may see an edge where a panel is only partly covered.</p></details><details><summary>Should I polish the car first?</summary><p>Usually, yes. Marks in the paint will still show through clear film.</p></details><details><summary>Can I add ceramic coating on top?</summary><p>Yes. The film takes the stones and the coating makes it easier to wash.</p></details><details><summary>Can it be removed later?</summary><p>Yes. It’s designed to be peeled off by a fitter, and the paint stays underneath.</p></details></div></section>
+<section class="band next"><h2>Tell us what you drive</h2><a class="btn" href="#quote">Get a quote</a></section></article><article data-page="coating" data-title="Coating" hidden>
+<section class="top"><img src="img/t-ceramic.webp" alt="Range Rover shown in glossy green, with studio lights reflected in the bonnet"><div><h1>Ceramic and graphene coating</h1><p class="lead">A thin, hard layer that bonds to the paint. More gloss, and dust and water come off with less effort.</p><p class="acts"><a class="btn" data-wa="Hi First Wheel, I’d like a price for ceramic or graphene coating. My car is a "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300v-.500l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300c-.900.900-1.100 2.100-.400 3.500a11 11 0 0 0 5.200 4.700c1.900.800 2.700.700 3.300.600.700-.100 1.500-.600 1.700-1.200.2-.6.2-1.100.1-1.200l-.6-.3z"/></svg>Ask for a price</a></p></div></section>
+<section class="band light"><h2>Which one do you need?</h2><div class="tbl"><table><thead><tr><td></td><th>Coating</th><th>PPF</th><th>Polishing</th></tr></thead><tbody>
+<tr><th>Easier washing</th><td>Yes</td><td>Some</td><td>No</td></tr><tr><th>More gloss</th><td>Yes</td><td>Depends on the film</td><td>Yes</td></tr><tr><th>Stops stone chips</th><td>No</td><td>Yes</td><td>No</td></tr><tr><th>Removes swirl marks</th><td>No, it goes on after polishing</td><td>No</td><td>Yes</td></tr></tbody></table></div></section>
+<section class="band need" style="align-items:center"><img src="img/t-polish.webp" alt="Range Rover shown in red, close up on the headlight and wing" width="1000" height="625"><div><h2>Polish first, then coat</h2><p class="lead">A coating locks in whatever is under it. Polishing takes out swirl marks and light scratches first, so what you seal in is clean, clear paint.</p></div></section>
+<section class="band faq"><h2>Common questions</h2><div><details><summary>What’s the difference between ceramic and graphene?</summary><p>Graphene coatings are ceramic-type coatings with graphene added. Both add gloss and make washing easier. Tell us how you use the car and we’ll suggest one.</p></details><details><summary>Do I still need to wash the car?</summary><p>Yes, but it’s quicker. Use a gentle car shampoo and a soft mitt.</p></details><details><summary>Will it stop scratches?</summary><p>It helps with very light marks from washing. For stones and scratches, choose PPF.</p></details></div></section>
+<section class="band next"><h2>Tell us what you drive</h2><a class="btn" href="#quote">Get a quote</a></section></article><article data-page="tint" data-title="Tinting" hidden>
+<section class="top"><img src="img/t-tint.webp" alt="Range Rover shown in black, close up on the windows"><div><h1>Window tinting</h1><p class="lead">Film on the glass that cuts heat and glare and gives you more privacy.</p><p class="acts"><a class="btn" data-wa="Hi First Wheel, I’d like a price for window tinting. My car is a "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300v-.500l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300c-.900.900-1.100 2.100-.400 3.500a11 11 0 0 0 5.200 4.700c1.900.800 2.700.700 3.300.600.700-.100 1.500-.600 1.700-1.200.2-.6.2-1.100.1-1.200l-.6-.3z"/></svg>Ask for a price</a></p></div></section>
+<section class="band light"><h2>See the shade from inside</h2><div class="glass"><div class="win" id="win"><img src="img/lamborghini.webp" alt="The studio seen through a car window" width="1800" height="2400"><i></i><svg viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path fill="#070707" fill-rule="evenodd" d="M0 0H1600V900H0zM150 770 330 190Q352 118 430 112L1370 70Q1452 68 1462 150L1512 730Q1516 800 1440 802L196 826Q134 826 150 770z"/><path fill="none" stroke="#2c2b29" stroke-width="10" d="M150 770 330 190Q352 118 430 112L1370 70Q1452 68 1462 150L1512 730Q1516 800 1440 802L196 826Q134 826 150 770z"/></svg></div><div><h3 id="tname">Light</h3><p id="tdesc" style="margin-top:10px"></p><div class="seg" id="tseg"><button type="button">None</button><button type="button">Light</button><button type="button">Medium</button><button type="button">Dark</button></div></div></div></section>
+<section class="band light"><div class="yn"><div><h2>What it helps with</h2><ul><li>Heat coming through the glass</li><li>Glare from low sun</li><li>Privacy for people and bags inside</li><li>Sun fading on seats and trim</li></ul></div><div><h2>Before you choose</h2><ul><li>The UAE limits how dark tint can be</li><li>The rules differ for the windscreen</li><li>Ask us which shades are allowed for your car</li></ul></div></div></section>
+<section class="band faq"><h2>Common questions</h2><div><details><summary>How dark can I go?</summary><p>There’s a legal limit, and rules can change. Ask us before you choose a shade.</p></details><details><summary>Does darker mean cooler?</summary><p>Not always. Heat rejection depends on the type of film, not only the shade.</p></details><details><summary>Can you remove old tint?</summary><p>Send us a photo of the glass and we’ll tell you what’s possible.</p></details></div></section>
+<section class="band next"><h2>Tell us what you drive</h2><a class="btn" href="#quote">Get a quote</a></section></article><article data-page="wrap" data-title="Wrapping" hidden>
+<section class="top"><img src="img/lamborghini.webp" alt="Matte dark Lamborghini in the First Wheel studio"><div><h1>Car wrapping</h1><p class="lead">Change the colour or the finish without repainting. The original paint stays underneath.</p><p class="acts"><a class="btn" data-wa="Hi First Wheel, I’d like a price for a wrap. My car is a "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300v-.500l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300c-.900.900-1.100 2.100-.400 3.500a11 11 0 0 0 5.200 4.700c1.900.800 2.700.700 3.300.600.700-.100 1.500-.600 1.700-1.200.2-.6.2-1.100.1-1.200l-.6-.3z"/></svg>Ask for a price</a></p></div></section>
+<section class="band need" style="align-items:center"><div><h2>Gloss, satin or matte</h2><p class="lead">Gloss looks closest to paint. Satin has a soft sheen. Matte has almost no reflection. Try gloss and satin on our Range Rover.</p><p class="acts"><a class="btn" href="#top">Open the car builder</a></p></div><img src="img/share.webp" alt="Range Rover shown wrapped in orange" width="1200" height="750"></section><section class="band light"><div class="yn"><div><h2>What it’s good for</h2><ul><li>A new colour you can go back on</li><li>Covering just the roof, mirrors or bonnet</li><li>Company colours and branding</li></ul></div><div><h2>Good to know</h2><ul><li>Damaged or peeling paint needs fixing first</li><li>A wrap is thinner than PPF, so it protects less</li><li>A colour change may need updating on your registration</li></ul></div></div></section>
+<section class="band faq"><h2>Common questions</h2><div><details><summary>Will the colour match the screen?</summary><p>Not exactly. The builder gives you an idea. We’ll go through real film samples before you decide.</p></details><details><summary>Can I wrap only part of the car?</summary><p>Yes. A black roof or mirrors is a common choice.</p></details><details><summary>How do I wash a wrapped car?</summary><p>By hand, with a gentle shampoo. Avoid stiff brushes and automatic washes.</p></details></div></section>
+<section class="band next"><h2>Tell us what you drive</h2><a class="btn" href="#quote">Get a quote</a></section></article></main>
+<footer><img src="img/mark.webp" alt="First Wheel Car Care" width="300" height="128"><div><a href="#ppf">PPF</a><a href="#coating">Coating</a><a href="#tint">Tinting</a><a href="#wrap">Wrapping</a></div><div><a href="#visit">Visit the studio</a><a href="#quote">Get a quote</a><a href="#top">Car builder</a></div><div><a href="tel:+971585734341">058 573 4341</a><a href="tel:+971585814434">058 581 4434</a><a href="https://www.instagram.com/firstwheelcarcare/" target="_blank" rel="noopener">Instagram</a></div><p class="demo">Demo website. Details to be confirmed by the studio.</p></footer>
+<div class="dock"><a id="dockwa" class="btn" data-wa="Hi First Wheel, I’d like a price for my car. It’s a "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300v-.500l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300c-.900.900-1.100 2.100-.400 3.500a11 11 0 0 0 5.200 4.700c1.900.800 2.700.700 3.300.600.700-.100 1.500-.600 1.700-1.200.2-.6.2-1.100.1-1.200l-.6-.3z"/></svg>WhatsApp us</a><a class="btn line" href="tel:+971585734341">Call</a></div>
+<script src="car-data.js"></script><script src="site.js"></script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script></body></html>
