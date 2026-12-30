@@ -105,17 +105,17 @@ def review(t):
     return np.array(Image.alpha_composite(im, o).convert('RGB')).astype(np.float32)
 
 
-I = 'site6/img/'
+I = 'site9/img/'
 S = {'lights': {'owner': '../gm/owner.jpg'}, 'wrap': {k: f'{I}w-{k}-gloss.webp' for k in ('white', 'orange', 'blue', 'green')}, 'ppf': {'ppf': 'rvimg/5.png'}, 'polish': {'before': 'before-new.webp', 'after': I + 'after.webp'}, 'tint': {'clear': I + 'tint-clear.webp', 'dark': I + 'tint-dark.webp'}, 'review': {'sign': I + 'studio3.webp'}}
 n = sys.argv[1]
 L = {k: rd(f) for k, f in S[n].items()}
 if n == 'review':
     F1, F2 = font(47), font(23, 600, 105)
-q = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', f'site8/reels/{n}.mp4'], stdin=subprocess.PIPE)
+q = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', f'site9/reels/{n}.mp4'], stdin=subprocess.PIPE)
 for i in range(N):
     f = np.clip(globals()[n](i / (N - 1)), 0, 255).astype(np.uint8)
     q.stdin.write(f.tobytes())
     if i == {'lights': 110, 'wrap': 50, 'review': 134, 'ppf': 60, 'polish': 72, 'tint': 118}[n]:
-        Image.fromarray(f).save(f'site8/reels/{n}.webp', quality=78, method=5)
+        Image.fromarray(f).save(f'site9/reels/{n}.webp', quality=78, method=5)
 q.stdin.close()
 q.wait()
