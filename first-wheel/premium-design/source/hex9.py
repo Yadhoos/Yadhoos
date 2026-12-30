@@ -73,7 +73,7 @@ hd = hd * hm * (.42 + .58 * S(.02, .5, hv)) * S(0, .05, hu) * S(1, .95, hu)
 gl = [(392, 45), (985, 66), (1170, 290), (408, 292)]
 wd, wu, wv = lay(comb(2600, 1400, 330, 19, 40, 150), gl, lambda u, v: (u + .10 * (u - .5) ** 3, v * .95 + .34 * (u - .5) ** 2 - .03), 955, 1235, 440, 1240)
 wm = mask([(402, 52), (640, 46), (900, 54), (978, 66), (1030, 110), (1090, 185), (1158, 278), (1040, 268), (800, 266), (560, 276), (416, 286)], 2.5)
-wd = cv2.GaussianBlur(wd, (0, 0), .9) * wm * (.18 + .82 * S(.9, .05, wv)) * (.45 + .55 * S(1.0, .25, wu)) * .62
+wd = cv2.GaussianBlur(wd, (0, 0), 1.8) * 1.2 * wm * (.18 + .82 * S(.9, .05, wv)) * (.45 + .55 * S(1.0, .25, wu)) * .62
 # front wing, over the wheel
 wg = [(330, 285), (560, 405), (600, 560), (330, 470)]
 fd, fu, fv = lay(comb(1500, 1100, 205, 22, 30, 80), wg, lambda u, v: (u, v + .18 * u * u), 1205, 1500, 380, 670)
@@ -82,7 +82,7 @@ fd = fd * fm * .42
 # no two tubes look equally bright on a curved panel
 yy2, xx2 = np.mgrid[0:H, 0:W].astype(np.float32)
 hd = hd * (.72 + .28 * np.sin(xx2 / 97 + yy2 / 41) * np.cos(xx2 / 233 - yy2 / 77)) * 1.12
-ref = hd + fd
+ref = cv2.GaussianBlur(hd, (0, 0), 1.5) * 1.25 + cv2.GaussianBlur(fd, (0, 0), 2.0)   # a soft sheen, not drawn lines
 halo = lambda r: r + .20 * cv2.GaussianBlur(r, (0, 0), 6) + .16 * cv2.GaussianBlur(r, (0, 0), 20)
 solid = np.clip((lum - .035) / .06, 0, 1)                # leaves the badge letters alone
 gloss = halo(ref) * np.maximum(solid, 1 - B)
@@ -97,12 +97,12 @@ def make(name, col, matte):
     base = rest
     p = None if name == 'white' and not matte else recolor(col, matte)
     r0 = rest * (1 - M[..., None]) + p * M[..., None] if p is not None else rest
-    add = glass[..., None] * cool * .62
+    add = glass[..., None] * cool * .055
     if matte:
         tint = np.array([int(col[i:i + 2], 16) / 255 for i in (5, 3, 1)], np.float32) ** 2.2
         add = add + soft[..., None] * (tint * .75 + .055)
     else:
-        add = add + gloss[..., None] * cool * (.62 if name != 'white' else .50)
+        add = add + gloss[..., None] * cool * {'white': .15, 'black': .045, 'grey': .10, 'green': .055, 'blue': .075}.get(name, .13) * .62
         if name == 'white':
             r0 = r0 * .90
     keep, rest = rest, r0 + add
@@ -119,7 +119,7 @@ for n, c in J:
         T[n, mt] = make(n, cc, mt)
         if OUT:
             Image.fromarray(T[n, mt][..., ::-1]).save(f"{OUT}/img/w-{n}-{'matte' if mt else 'gloss'}.webp", quality=82, method=5)
-SW = (700, 512, 868, 632)                                # the bit of bonnet used for the small samples
+SW = (745, 535, 871, 625)                                # the bit of bonnet used for the small samples
 sp = Image.new('RGB', (168 * 6, 240))
 for i, (n, _) in enumerate(J):
     for k in (0, 1):
