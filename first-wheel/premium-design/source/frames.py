@@ -50,6 +50,6 @@ for f, n in (('dull', '4-bonnet-dull'), ('gloss', '5-bonnet-glossy')):
     h = round(i.width * 9 / 16)
     i.crop((0, (i.height - h) // 2, i.width, (i.height - h) // 2 + h)).resize((1920, 1080), 1).save(f'aiv/{n}.png')
 o = Image.new('RGB', (1900, 1080), '#808')
-for k, n in enumerate(sorted(os.listdir('aiv'))):
+for k, n in enumerate(sorted(f for f in os.listdir('aiv') if f.endswith('.png'))):
     o.paste(Image.open('aiv/' + n).resize((630, 354), 1), (k % 3 * 635, k // 3 * 360))
 o.crop((0, 0, 1900, 720)).save('v.png')
