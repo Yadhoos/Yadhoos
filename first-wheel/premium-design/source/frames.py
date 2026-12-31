@@ -12,15 +12,38 @@ black = rest * (1 - M[..., None]) + recolor('#0B0C0E', 0) * M[..., None]
 room = lin * np.array([.95, .93, .92], np.float32)
 fall = np.clip(1.08 - .55 * np.abs(x - .5) ** 1.6 * 2.4 - .35 * np.clip((.42 - y) / .12, 0, 1), .25, 1.1)[..., None]
 lit = room * fall * .62 * (1 - C[..., None]) + black * 1.10 * C[..., None]
-# dust that belongs to this exact photo
-d = np.array(Image.open('drv/img/dust.webp').convert('RGBA').resize((1640, 1060), 1)).astype(np.float32) / 255
-D = np.zeros((H, W, 4), np.float32)
-D[930:1990, 60:1700] = d
-da = np.clip(D[..., 3] * .50, 0, .33)[..., None] * C[..., None]
-wheel = np.exp(-(((xx - 545) / 170) ** 2 + ((yy - 1745) / 235) ** 2) ** 3) + np.exp(-(((xx - 150) / 85) ** 2 + ((yy - 1560) / 150) ** 2) ** 3)
-da = da * (1 - .45 * np.clip(wheel, 0, 1))[..., None]
-dc = (D[..., :3][..., ::-1] ** 2.2) * np.array([.62, .50, .43], np.float32)       # sand grey, not orange (BGR)
-dirty = lit * (1 - da) + dc * da
+# dust: a thin sandy film with fine grain, heavier low down and behind the wheels, light on glass and tyres
+rng = np.random.default_rng(8)
+
+
+def noise(n0, o, f=.6):
+    t = np.zeros((H, W), np.float32)
+    for i in range(o):
+        n = n0 * 2 ** i
+        t += cv2.resize(rng.random((max(2, n * H // W), n)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC) * f ** i
+    return (t - t.min()) / (t.max() - t.min())
+
+
+cloud, grain = noise(9, 5), noise(220, 3, .8)
+spl = np.clip(noise(300, 2, .8) - .60, 0, 1) * 4                                    # dried splashes
+u, v = xx - 60, yy - 930
+low = np.clip((v - 420) / 520, 0, 1) ** 1.5
+top = np.exp(-(((u - 960) / 470) ** 2 + ((v - 340) / 90) ** 2)) + .6 * np.exp(-(((u - 640) / 420) ** 2 + ((v - 40) / 26) ** 2))
+flank = np.clip((400 - u) / 300, 0, 1) * np.clip((v - 330) / 260, 0, 1)
+paintd = B                                                                         # painted panels only
+rubber = np.clip(np.exp(-(((xx - 545) / 215) ** 2 + ((yy - 1750) / 265) ** 2) ** 4) + np.exp(-(((xx - 150) / 100) ** 2 + ((yy - 1560) / 185) ** 2) ** 4) + np.exp(-(((xx - 1575) / 170) ** 2 + ((yy - 1830) / 130) ** 2) ** 4), 0, 1) * (1 - paintd)
+amt = (.13 + .20 * low + .20 * top + .15 * flank) * (.55 + .75 * cloud) * (.70 + .60 * grain) + spl * (.05 + .30 * low + .16 * flank)
+amt = amt * (.16 + .84 * np.clip(G(lum, 3) / .26, 0, 1) ** .8) * 1.12        # dust only shows where the real car catches light
+glassy = np.zeros((H, W), np.uint8)
+cv2.fillPoly(glassy, [np.array([(450, 978), (1040, 990), (1225, 1210), (470, 1218)], np.int32), np.array([(190, 1190), (250, 1020), (430, 985), (435, 1200)], np.int32)], 255)
+amt = amt * (1 - .45 * G(glassy, 3) / 255)
+lamp = np.zeros((H, W), np.uint8)
+cv2.fillPoly(lamp, [np.array([(590, 1330), (960, 1370), (985, 1450), (650, 1445)], np.int32), np.array([(1470, 1355), (1610, 1350), (1625, 1440), (1480, 1450)], np.int32), np.array([(1125, 1515), (1440, 1505), (1440, 1605), (1125, 1615)], np.int32)], 255)
+amt = np.clip(amt * (1 - .75 * G(lamp, 5) / 255), 0, .62)[..., None] * C[..., None]
+soft = np.dstack([G(lit[..., i], 5) for i in range(3)])
+worn = lit * (1 - .55 * C[..., None]) + soft * .55 * C[..., None]                   # reflections lose their edge
+sand = np.array([.125, .160, .200], np.float32) * (.75 + .5 * cloud[..., None])     # grey beige (BGR, linear)
+dirty = worn * (1 - amt) + sand * amt
 # headlights on
 hl = np.zeros((H, W), np.float32)
 for cx, cy, r in ((790, 1408, 34), (880, 1412, 24), (1588, 1404, 26)):
@@ -32,12 +55,12 @@ dark = dirt2 * .040 + dirty * np.clip(G(hl, 120) * 5, 0, .5)[..., None] + glow *
 
 def S(o, n):
     p = -X0
-    e = cv2.copyMakeBorder(o[Y0:Y0 + CH].astype(np.float32), 0, 0, p, CW - W - p, cv2.BORDER_REFLECT)
+    e = cv2.copyMakeBorder(o[Y0:Y0 + CH].astype(np.float32), 0, 0, p, CW - W - p, cv2.BORDER_REPLICATE)
     q = np.arange(CW, dtype=np.float32)
-    side = np.clip(np.minimum(q / (p * 1.7), (CW - q) / (p * 1.7)), 0, 1)          # the room falls into shadow at both sides
-    side = (.03 + .97 * side * side * (3 - 2 * side))[None, :, None]
+    side = np.clip((np.minimum(q, CW - q) - p * .45) / (p * 1.75), 0, 1)          # the room falls into shadow at both sides
+    side = (.015 + .985 * side * side * (3 - 2 * side))[None, :, None]
     e = e * side
-    e = np.where((np.minimum(q, CW - q) < p)[None, :, None], cv2.GaussianBlur(e, (0, 0), 9), e)
+    e = np.where((np.minimum(q, CW - q) < p)[None, :, None], cv2.GaussianBlur(e, (0, 0), 14), e)
     Image.fromarray((np.clip(e, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)[..., ::-1]).resize((1920, 1080), 1).save(f'aiv/{n}.png')
 
 
